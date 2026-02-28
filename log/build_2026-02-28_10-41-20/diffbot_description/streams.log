@@ -1,0 +1,28 @@
+[0.648s] Invoking command in '/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/src/diffbot_description': PYTHONPATH=/home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/diffbot_description build --build-base /home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/build install --record /home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/install.log --single-version-externally-managed install_data
+[0.860s] running egg_info
+[0.861s] creating ../../../build/diffbot_description/diffbot_description.egg-info
+[0.862s] writing ../../../build/diffbot_description/diffbot_description.egg-info/PKG-INFO
+[0.862s] writing dependency_links to ../../../build/diffbot_description/diffbot_description.egg-info/dependency_links.txt
+[0.862s] writing requirements to ../../../build/diffbot_description/diffbot_description.egg-info/requires.txt
+[0.862s] writing top-level names to ../../../build/diffbot_description/diffbot_description.egg-info/top_level.txt
+[0.863s] writing manifest file '../../../build/diffbot_description/diffbot_description.egg-info/SOURCES.txt'
+[0.863s] reading manifest file '../../../build/diffbot_description/diffbot_description.egg-info/SOURCES.txt'
+[0.864s] writing manifest file '../../../build/diffbot_description/diffbot_description.egg-info/SOURCES.txt'
+[0.864s] running build
+[0.864s] running install
+[0.865s] running install_data
+[0.865s] creating /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/ament_index
+[0.865s] creating /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/ament_index/resource_index
+[0.865s] creating /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/ament_index/resource_index/packages
+[0.865s] copying resource/diffbot_description -> /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/ament_index/resource_index/packages
+[0.865s] copying package.xml -> /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/diffbot_description
+[0.865s] creating /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/diffbot_description/urdf
+[0.865s] copying urdf/diffbot.urdf -> /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/diffbot_description/urdf
+[0.865s] creating /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/diffbot_description/launch
+[0.865s] copying launch/gazebo.launch.py -> /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/diffbot_description/launch
+[0.865s] copying launch/sim.launch.py -> /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/share/diffbot_description/launch
+[0.865s] running install_egg_info
+[0.868s] Copying ../../../build/diffbot_description/diffbot_description.egg-info to /home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/lib/python3.10/site-packages/diffbot_description-0.0.0-py3.10.egg-info
+[0.868s] running install_scripts
+[0.886s] writing list of installed files to '/home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/install.log'
+[0.906s] Invoked command in '/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/src/diffbot_description' returned '0': PYTHONPATH=/home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sourabh/Documents/ros2-robot-pract1/install/diffbot_description/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/diffbot_description build --build-base /home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/build install --record /home/sourabh/Documents/ros2-robot-pract1/build/diffbot_description/install.log --single-version-externally-managed install_data

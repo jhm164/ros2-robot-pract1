@@ -1,0 +1,26 @@
+running egg_info
+creating ../../build/diffbot_description/diffbot_description.egg-info
+writing ../../build/diffbot_description/diffbot_description.egg-info/PKG-INFO
+writing dependency_links to ../../build/diffbot_description/diffbot_description.egg-info/dependency_links.txt
+writing requirements to ../../build/diffbot_description/diffbot_description.egg-info/requires.txt
+writing top-level names to ../../build/diffbot_description/diffbot_description.egg-info/top_level.txt
+writing manifest file '../../build/diffbot_description/diffbot_description.egg-info/SOURCES.txt'
+reading manifest file '../../build/diffbot_description/diffbot_description.egg-info/SOURCES.txt'
+writing manifest file '../../build/diffbot_description/diffbot_description.egg-info/SOURCES.txt'
+running build
+running install
+running install_data
+creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/ament_index
+creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/ament_index/resource_index
+creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/ament_index/resource_index/packages
+copying resource/diffbot_description -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/ament_index/resource_index/packages
+copying package.xml -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/diffbot_description
+creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/diffbot_description/urdf
+copying urdf/diffbot.urdf -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/diffbot_description/urdf
+creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/diffbot_description/launch
+copying launch/gazebo.launch.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/diffbot_description/launch
+copying launch/sim.launch.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/share/diffbot_description/launch
+running install_egg_info
+Copying ../../build/diffbot_description/diffbot_description.egg-info to /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/diffbot_description/lib/python3.10/site-packages/diffbot_description-0.0.0-py3.10.egg-info
+running install_scripts
+writing list of installed files to '/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/diffbot_description/install.log'
