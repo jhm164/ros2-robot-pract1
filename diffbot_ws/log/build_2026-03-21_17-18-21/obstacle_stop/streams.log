@@ -1,0 +1,39 @@
+[0.375s] Invoking command in '/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/src/obstacle_stop': PYTHONPATH=/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/obstacle_stop build --build-base /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build install --record /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/install.log --single-version-externally-managed install_data
+[0.507s] running egg_info
+[0.507s] creating ../../build/obstacle_stop/obstacle_stop.egg-info
+[0.508s] writing ../../build/obstacle_stop/obstacle_stop.egg-info/PKG-INFO
+[0.508s] writing dependency_links to ../../build/obstacle_stop/obstacle_stop.egg-info/dependency_links.txt
+[0.508s] writing entry points to ../../build/obstacle_stop/obstacle_stop.egg-info/entry_points.txt
+[0.508s] writing requirements to ../../build/obstacle_stop/obstacle_stop.egg-info/requires.txt
+[0.508s] writing top-level names to ../../build/obstacle_stop/obstacle_stop.egg-info/top_level.txt
+[0.508s] writing manifest file '../../build/obstacle_stop/obstacle_stop.egg-info/SOURCES.txt'
+[0.509s] reading manifest file '../../build/obstacle_stop/obstacle_stop.egg-info/SOURCES.txt'
+[0.510s] writing manifest file '../../build/obstacle_stop/obstacle_stop.egg-info/SOURCES.txt'
+[0.510s] running build
+[0.510s] running build_py
+[0.510s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build
+[0.510s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build/lib
+[0.510s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build/lib/obstacle_stop
+[0.510s] copying obstacle_stop/obstacle_stop_node.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build/lib/obstacle_stop
+[0.510s] copying obstacle_stop/__init__.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build/lib/obstacle_stop
+[0.510s] running install
+[0.510s] running install_lib
+[0.510s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages/obstacle_stop
+[0.511s] copying /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build/lib/obstacle_stop/obstacle_stop_node.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages/obstacle_stop
+[0.511s] copying /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build/lib/obstacle_stop/__init__.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages/obstacle_stop
+[0.511s] byte-compiling /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages/obstacle_stop/obstacle_stop_node.py to obstacle_stop_node.cpython-310.pyc
+[0.512s] byte-compiling /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages/obstacle_stop/__init__.py to __init__.cpython-310.pyc
+[0.512s] running install_data
+[0.512s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/ament_index
+[0.512s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/ament_index/resource_index
+[0.512s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/ament_index/resource_index/packages
+[0.512s] copying resource/obstacle_stop -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/ament_index/resource_index/packages
+[0.512s] copying package.xml -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/obstacle_stop
+[0.512s] creating /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/obstacle_stop/launch
+[0.512s] copying launch/obstacle_stop.launch.py -> /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/share/obstacle_stop/launch
+[0.512s] running install_egg_info
+[0.513s] Copying ../../build/obstacle_stop/obstacle_stop.egg-info to /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages/obstacle_stop-0.0.1-py3.10.egg-info
+[0.513s] running install_scripts
+[0.526s] Installing obstacle_stop_node script to /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/obstacle_stop
+[0.527s] writing list of installed files to '/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/install.log'
+[0.542s] Invoked command in '/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/src/obstacle_stop' returned '0': PYTHONPATH=/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/install/obstacle_stop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/obstacle_stop build --build-base /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/build install --record /home/sourabh/Documents/ros2-robot-pract1/diffbot_ws/build/obstacle_stop/install.log --single-version-externally-managed install_data

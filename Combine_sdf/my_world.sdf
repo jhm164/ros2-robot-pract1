@@ -37,6 +37,31 @@
       </link>
     </model>
 
+    <!-- Test obstacle in front of spawn (robot faces +X) -->
+    <model name="obstacle_box">
+      <static>true</static>
+      <pose>3.0 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.4 2.0 1.0</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.4 2.0 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.2 0.2 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+
     <!-- Include Robot -->
   <include>
   <uri>/home/sourabh/Documents/ros2-robot-pract1/Combine_sdf/my_robot</uri>

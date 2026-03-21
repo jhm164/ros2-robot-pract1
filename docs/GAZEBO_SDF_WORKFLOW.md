@@ -2,6 +2,8 @@
 
 This document describes the **Combine_sdf** setup: a custom Gazebo Classic world that includes a differential-drive robot controlled from ROS 2 via `/cmd_vel`.
 
+**For the full project guide** (layout, build, run & test commands, obstacle stop): see **[PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)**.
+
 ---
 
 ## 1. Repository layout
@@ -58,7 +60,19 @@ Then launch again.
 - In SDF, a **cylinder** is aligned with the link’s **local Z** (length along Z).
 - The wheel joints use axis **`0 1 0`** (rotation around **Y** = axle along Y).
 - If the cylinder is rotated with **pitch** 90° only, the cylinder axis can end up along **X**, so the wheel **looks** like a disc spinning on edge (“vertical coin”) while the joint still spins around Y.
-- **Fix:** Rotate the wheel link so the cylinder’s axis matches the joint axis (axle along Y). We used **roll** ±π/2 (`±1.5707` rad) in the wheel `<pose>` (not pitch for the wrong plane). Adjust sign (`+` vs `-`) if the visual still looks wrong.
+- **Fix:** Rotate the wheel link so the cylinder’s axis matches the joint axis (axle along Y). Use **roll** π/2 (`1.5707 0 0`) so the cylinder maps to the **Y** axle (disc in the **XZ** plane, rolls along **+X**).
+
+### 2.6 Pitch stability (laser “pointing at sky”, wheelie / coin-flip)
+
+- A **two-wheel** diff drive has **no pitch stability**: the chassis can tip forward/back like a wheelie, so the laser plane tilts **upward** in Gazebo even if the scan is configured correctly.
+- **Fix used in this project:** add **passive front + rear caster** spheres (`caster_front`, `caster_rear`) on **fixed** joints so there are **four** ground contacts (two drive wheels + two casters), keeping the body level.
+- Optional: limit **`max_wheel_torque`** in `libgazebo_ros_diff_drive.so` to reduce violent acceleration.
+
+### 2.7 Wheel height (physics “flipping” or sliding wrong)
+
+- If wheel centers sit at the **same z** as the **base_link** center, wheels are **inside the body** or **not on the ground** → bad contacts, tumbling, or “coin-flip” motion.
+- Place wheel link **pose z** so the tire contacts the floor (below the base), similar to URDF joint `origin xyz="0 ±0.15 -0.05"`. In this project we use **`z = -0.2`** in the model frame (with model lifted by `pose 0 0 0.3`) so the wheel bottom is near **z = 0** in the world.
+- Optional: add **friction** (`<surface><friction><ode><mu>`) on wheel collisions for stable driving.
 
 ---
 
@@ -149,6 +163,58 @@ You can use **either** the SDF world + included model **or** the URDF launch flo
 - [ ] Joint names match wheel joints in SDF.
 - [ ] `/cmd_vel` uses **`linear.x`** and **`angular.z`**.
 - [ ] Wheel poses align cylinder axis with joint axis (no “coin flip”).
+
+---
+
+---
+
+## 9. Obstacle detection & stop (laser + `obstacle_stop` node)
+
+### Sensor in `model.sdf`
+
+- A **`ray`** sensor is attached to **`base_link`**, slightly in front (`pose` ~`0.32 0 0`), narrow horizontal fan (~±0.35 rad). Base convention: **+X forward, +Z up** (same as `diff_drive`).
+- Include a **`vertical`** block with **`samples` 1** and **`min_angle`/`max_angle` 0** so the scan stays in a **horizontal plane**. If you only define **`horizontal`**, Gazebo Classic can treat the pattern as a **vertical fan** (rays toward the sky in RViz).
+- Plugin: **`libgazebo_ros_ray_sensor.so`** with **`sensor_msgs/LaserScan`** output and remapping to topic **`scan`** (see `<remapping>~/out:=scan</remapping>` in the model).
+
+### Test obstacle in `my_world.sdf`
+
+- A static red **`obstacle_box`** is placed at **`x = 3`** so you can drive toward it and verify stopping.
+
+### ROS 2 package `obstacle_stop` (in `diffbot_ws`)
+
+Build:
+
+```bash
+cd diffbot_ws
+colcon build --packages-select obstacle_stop
+source install/setup.bash
+```
+
+The node forwards **`cmd_vel_in` → `cmd_vel`**, but if the **minimum valid range** in the laser scan is below **`stop_distance`** (default **0.45 m**), it publishes **zero** velocity instead.
+
+**Typical usage**
+
+1. Start Gazebo with your world (laser publishing on `/scan`).
+2. Run the safety node:
+   ```bash
+   ros2 launch obstacle_stop obstacle_stop.launch.py
+   ```
+3. Run teleop **remapped** so it does **not** bypass the filter:
+   ```bash
+   ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r /cmd_vel:=/cmd_vel_in
+   ```
+
+Or publish manually to **`cmd_vel_in`**:
+
+```bash
+ros2 topic pub /cmd_vel_in geometry_msgs/msg/Twist "{linear: {x: 0.4}, angular: {z: 0.0}}"
+```
+
+**If `/scan` is missing**, run `ros2 topic list` and set the laser topic, e.g.:
+
+```bash
+ros2 run obstacle_stop obstacle_stop_node --ros-args -p scan_topic:=/your/laser/topic
+```
 
 ---
 

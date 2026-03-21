@@ -33,13 +33,58 @@
             <ambient>0 0 1 1</ambient>
           </material>
       </visual>
+
+      <!-- Forward-facing 2D laser (narrow fan) for obstacle detection; publishes LaserScan via gazebo_ros -->
+      <sensor name="front_laser" type="ray">
+        <!-- Half-length of base along +X is 0.3; sensor slightly in front. Base: +X forward, +Z up. -->
+        <pose>0.32 0 0 0 0 0</pose>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>20</update_rate>
+        <ray>
+          <scan>
+            <!-- Horizontal sweep in the ground plane (around +Z). -->
+            <horizontal>
+              <samples>20</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.35</min_angle>
+              <max_angle>0.35</max_angle>
+            </horizontal>
+            <!-- Required for a flat 2D scan: without this, Gazebo can use a vertical fan (rays to the sky). -->
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.08</min>
+            <max>8.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </ray>
+        <plugin name="gazebo_ros_front_laser" filename="libgazebo_ros_ray_sensor.so">
+          <ros>
+            <namespace>/</namespace>
+            <remapping>~/out:=scan</remapping>
+          </ros>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>front_laser_link</frame_name>
+        </plugin>
+      </sensor>
     </link>
 
     <!-- ================= LEFT WHEEL ================= -->
+    <!--
+      Joint axis is parent +Y. Do NOT rotate the whole link: that misaligns joint vs child frame (coin-flip motion).
+      Keep link pose translation-only; rotate cylinder inside collision/visual/inertial so axle = +Y (roll 90° about X).
+    -->
     <link name="left_wheel">
-      <pose>0 0.25 0 -1.5707 0 0</pose>
+      <pose>0 0.25 -0.2 0 0 0</pose>
 
       <inertial>
+        <pose>0 0 0 1.5707 0 0</pose>
         <mass>1.0</mass>
         <inertia>
           <ixx>0.02</ixx>
@@ -49,6 +94,15 @@
       </inertial>
 
       <collision name="collision">
+        <pose>0 0 0 1.5707 0 0</pose>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
         <geometry>
           <cylinder>
             <radius>0.1</radius>
@@ -58,6 +112,7 @@
       </collision>
 
       <visual name="visual">
+        <pose>0 0 0 1.5707 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.1</radius>
@@ -69,9 +124,10 @@
 
     <!-- ================= RIGHT WHEEL ================= -->
     <link name="right_wheel">
-      <pose>0 -0.25 0 -1.5707 0 0</pose>
+      <pose>0 -0.25 -0.2 0 0 0</pose>
 
       <inertial>
+        <pose>0 0 0 1.5707 0 0</pose>
         <mass>1.0</mass>
         <inertia>
           <ixx>0.02</ixx>
@@ -81,6 +137,15 @@
       </inertial>
 
       <collision name="collision">
+        <pose>0 0 0 1.5707 0 0</pose>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
         <geometry>
           <cylinder>
             <radius>0.1</radius>
@@ -90,6 +155,7 @@
       </collision>
 
       <visual name="visual">
+        <pose>0 0 0 1.5707 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.1</radius>
@@ -116,6 +182,95 @@
       </axis>
     </joint>
 
+    <!--
+      Passive casters (front + rear): a 2-wheel diff drive has no pitch stability — it tips / "wheelies"
+      and the laser points at the sky. Small spheres along +X / -X add 3rd/4th ground contacts.
+      Ground in base_link is z ≈ -0.3 (wheel radius 0.1, wheel center z = -0.2).
+    -->
+    <link name="caster_front">
+      <pose>0.28 0 -0.26 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-5</iyy>
+          <izz>1e-5</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.15</mu>
+              <mu2>0.15</mu2>
+            </ode>
+          </friction>
+        </surface>
+        <geometry>
+          <sphere>
+            <radius>0.04</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <sphere>
+            <radius>0.04</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.4 0.4 0.4 1</ambient>
+        </material>
+      </visual>
+    </link>
+
+    <link name="caster_rear">
+      <pose>-0.28 0 -0.26 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-5</iyy>
+          <izz>1e-5</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.15</mu>
+              <mu2>0.15</mu2>
+            </ode>
+          </friction>
+        </surface>
+        <geometry>
+          <sphere>
+            <radius>0.04</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <sphere>
+            <radius>0.04</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.4 0.4 0.4 1</ambient>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="caster_front_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>caster_front</child>
+    </joint>
+
+    <joint name="caster_rear_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>caster_rear</child>
+    </joint>
+
     <!-- ROS 2 diff_drive plugin: subscribes to /cmd_vel and drives the wheels -->
     <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
       <ros>
@@ -125,6 +280,7 @@
       <right_joint>right_wheel_joint</right_joint>
       <wheel_separation>0.5</wheel_separation>
       <wheel_diameter>0.2</wheel_diameter>
+      <max_wheel_torque>8.0</max_wheel_torque>
       <command_topic>cmd_vel</command_topic>
       <odometry_topic>odom</odometry_topic>
       <publish_odom>true</publish_odom>

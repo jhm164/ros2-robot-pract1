@@ -23,7 +23,6 @@ function _colcon_prefix_chain_powershell_source_script {
 
 # source chained prefixes
 _colcon_prefix_chain_powershell_source_script "/opt/ros/humble\local_setup.ps1"
-_colcon_prefix_chain_powershell_source_script "/home/sourabh/Documents/ros2-robot-pract1/install\local_setup.ps1"
 _colcon_prefix_chain_powershell_source_script "/home/sourabh/ros2_ws/src/py_turtlesim/install\local_setup.ps1"
 _colcon_prefix_chain_powershell_source_script "/home/sourabh/Documents/ros2-pract-1/install\local_setup.ps1"
 _colcon_prefix_chain_powershell_source_script "/home/sourabh/ros2_ws/install\local_setup.ps1"

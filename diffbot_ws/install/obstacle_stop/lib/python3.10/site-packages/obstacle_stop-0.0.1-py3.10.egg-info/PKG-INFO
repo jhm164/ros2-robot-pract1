@@ -1,0 +1,13 @@
+Metadata-Version: 2.1
+Name: obstacle-stop
+Version: 0.0.1
+Summary: Laser-based obstacle stop for cmd_vel
+Home-page: UNKNOWN
+Maintainer: sourabh
+Maintainer-email: sourabh@example.com
+License: Apache-2.0
+Platform: UNKNOWN
+Provides-Extra: test
+
+UNKNOWN
+

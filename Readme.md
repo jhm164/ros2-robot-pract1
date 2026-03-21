@@ -3,7 +3,9 @@
 This project contains a simple differential drive robot (DiffBot)
 simulation using ROS2 Humble and Gazebo 11.
 
-**Additional documentation:** [docs/GAZEBO_SDF_WORKFLOW.md](docs/GAZEBO_SDF_WORKFLOW.md) — SDF world (`Combine_sdf/`), diff-drive plugin placement, `/cmd_vel` usage, wheel orientation, and troubleshooting (port conflicts, ROS vs Gazebo-only plugins).
+**Project documentation (main guide):** [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) — repository layout, features, build, run & test procedures, obstacle stop, topic notes.
+
+**SDF / Gazebo technical deep-dive:** [docs/GAZEBO_SDF_WORKFLOW.md](docs/GAZEBO_SDF_WORKFLOW.md) — diff-drive plugin placement, `/cmd_vel`, wheels, laser, casters, troubleshooting.
 
 ------------------------------------------------------------------------
 
