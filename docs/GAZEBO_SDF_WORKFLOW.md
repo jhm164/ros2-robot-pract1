@@ -4,6 +4,8 @@ This document describes the **Combine_sdf** setup: a custom Gazebo Classic world
 
 **For the full project guide** (layout, build, run & test commands, obstacle stop): see **[PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)**.
 
+**For general SDF configuration** (sensors, plugins, joints, geometry): see **[SDF_CONFIGURATION_GUIDE.md](SDF_CONFIGURATION_GUIDE.md)**.
+
 ---
 
 ## 1. Repository layout

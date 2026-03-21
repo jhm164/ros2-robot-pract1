@@ -222,8 +222,9 @@ If you move the project, update this URI or adopt a shared convention (e.g. `$GA
 
 | Document | Content |
 |----------|---------|
-| [GAZEBO_SDF_WORKFLOW.md](GAZEBO_SDF_WORKFLOW.md) | Plugin choice, wheel/joint geometry, laser vertical scan, casters, troubleshooting |
-| [Combine_sdf/README.md](../Combine_sdf/README.md) | Short pointer to `Combine_sdf` files |
+| [SDF_CONFIGURATION_GUIDE.md](SDF_CONFIGURATION_GUIDE.md) | **Full SDF reference:** world/model, links, joints, geometry, **sensors** (ray, camera, IMU, …), `gazebo_ros` plugins |
+| [GAZEBO_SDF_WORKFLOW.md](GAZEBO_SDF_WORKFLOW.md) | Project-specific fixes (diff drive, wheels, laser, casters, troubleshooting) |
+| [Combine_sdf/README.md](../Combine_sdf/README.md) | `Combine_sdf` folder + doc index |
 | [Readme.md](../Readme.md) | Quick install, teleop, debugging one-liners |
 
 ---

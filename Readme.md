@@ -5,7 +5,9 @@ simulation using ROS2 Humble and Gazebo 11.
 
 **Project documentation (main guide):** [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) — repository layout, features, build, run & test procedures, obstacle stop, topic notes.
 
-**SDF / Gazebo technical deep-dive:** [docs/GAZEBO_SDF_WORKFLOW.md](docs/GAZEBO_SDF_WORKFLOW.md) — diff-drive plugin placement, `/cmd_vel`, wheels, laser, casters, troubleshooting.
+**SDF configuration (sensors, plugins, joints, geometry):** [docs/SDF_CONFIGURATION_GUIDE.md](docs/SDF_CONFIGURATION_GUIDE.md)
+
+**SDF / Gazebo project notes (fixes & troubleshooting):** [docs/GAZEBO_SDF_WORKFLOW.md](docs/GAZEBO_SDF_WORKFLOW.md)
 
 ------------------------------------------------------------------------
 
